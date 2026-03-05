@@ -162,6 +162,10 @@ function buildPdfTicket() {
     el.paymentStatus.textContent = "No hay reserva para exportar.";
     return;
   }
+  if (!state.paid) {
+    el.paymentStatus.textContent = "Debe completar el pago antes de generar el boleto.";
+    return;
+  }
 
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF();
