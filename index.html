@@ -4,37 +4,44 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sistema de Reserva de Cine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <h1>Sistema de Reserva de Cine</h1>
-    <button id="themeToggle" class="btn secondary" type="button">Modo Oscuro</button>
+    <div class="brand">
+      <p class="eyebrow">Cine Nova</p>
+      <h1>Cartelera y Reserva</h1>
+    </div>
+    <button id="themeToggle" class="btn secondary" type="button">Modo Claro</button>
   </header>
 
   <main class="layout">
-    <section class="card">
-      <h2>Película</h2>
-      <label for="movieSelect">Seleccione una película</label>
-      <select id="movieSelect"></select>
+    <section class="card card-movie">
+      <h2>Estrenos</h2>
+      <p class="subtitle">Selecciona una pelicula o serie desde la cartelera</p>
+      <select id="movieSelect" class="hidden-select" aria-hidden="true"></select>
+      <div id="movieGrid" class="movie-grid" aria-label="Cartelera"></div>
+
+      <label for="currencySelect">Moneda</label>
+      <select id="currencySelect">
+        <option value="GTQ">Quetzales (Q)</option>
+        <option value="USD">Dolares ($)</option>
+      </select>
 
       <article class="movie-preview">
-        <img id="moviePoster" src="" alt="Poster de la película">
+        <img id="moviePoster" src="" alt="Poster del titulo seleccionado">
         <div>
           <h3 id="movieName">-</h3>
           <p id="movieTime">Horario: -</p>
           <p id="moviePrice">Precio: -</p>
         </div>
       </article>
-
-      <label for="currencySelect">Moneda</label>
-      <select id="currencySelect">
-        <option value="GTQ">Quetzales (Q)</option>
-        <option value="USD">Dólares ($)</option>
-      </select>
     </section>
 
-    <section class="card">
+    <section class="card card-seats">
       <h2>Asientos</h2>
       <p class="legend">
         <span class="seat free"></span> Disponible
@@ -45,35 +52,43 @@
       <div id="seatsGrid" class="seats-grid" aria-label="Mapa de asientos"></div>
     </section>
 
-    <section class="card">
-      <h2>Resumen</h2>
-      <p>Boletos: <strong id="ticketCount">0</strong></p>
-      <p>Total: <strong id="totalPrice">Q 0.00</strong></p>
-      <div class="actions">
-        <button id="cancelBtn" class="btn danger" type="button">Cancelar Reserva</button>
-        <button id="pdfBtn" class="btn" type="button">Generar Boleto PDF</button>
-      </div>
-    </section>
+    <div class="right-column">
+      <section class="card">
+        <h2>Mini Pasarela de Pago</h2>
+        <form id="paymentForm">
+          <label for="cardName">Nombre en tarjeta</label>
+          <input id="cardName" name="cardName" type="text" required placeholder="Nombre completo">
 
-    <section class="card">
-      <h2>Mini Pasarela de Pago</h2>
-      <form id="paymentForm">
-        <label for="cardName">Nombre en tarjeta</label>
-        <input id="cardName" name="cardName" type="text" required placeholder="Nombre completo">
+          <label for="cardNumber">Numero de tarjeta</label>
+          <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" maxlength="19" required placeholder="1234 5678 9012 3456">
 
-        <label for="cardNumber">Número de tarjeta</label>
-        <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" maxlength="19" required placeholder="1234 5678 9012 3456">
+          <label for="expiry">Vencimiento</label>
+          <input id="expiry" name="expiry" type="text" maxlength="5" required placeholder="MM/AA">
 
-        <label for="expiry">Vencimiento</label>
-        <input id="expiry" name="expiry" type="text" maxlength="5" required placeholder="MM/AA">
+          <label for="cvv">CVV</label>
+          <input id="cvv" name="cvv" type="password" inputmode="numeric" maxlength="4" required placeholder="123">
 
-        <label for="cvv">CVV</label>
-        <input id="cvv" name="cvv" type="password" inputmode="numeric" maxlength="4" required placeholder="123">
+          <button class="btn success" type="submit">Pagar</button>
+        </form>
+        <p id="paymentStatus" class="status" aria-live="polite"></p>
+      </section>
 
-        <button class="btn success" type="submit">Pagar</button>
-      </form>
-      <p id="paymentStatus" class="status" aria-live="polite"></p>
-    </section>
+      <section class="card card-summary">
+        <h2>Resumen</h2>
+        <p>Boletos: <strong id="ticketCount">0</strong></p>
+        <p>Total: <strong id="totalPrice">Q 0.00</strong></p>
+        <p>Asientos elegidos:</p>
+        <div id="selectedSeatsList" class="seat-tags"></div>
+        <p>Ocupacion actual: <strong id="occupancyText">0/48</strong></p>
+        <div class="progress">
+          <div id="occupancyBar" class="progress-bar"></div>
+        </div>
+        <div class="actions">
+          <button id="cancelBtn" class="btn danger" type="button">Cancelar Reserva</button>
+          <button id="pdfBtn" class="btn" type="button">Generar Boleto PDF</button>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
